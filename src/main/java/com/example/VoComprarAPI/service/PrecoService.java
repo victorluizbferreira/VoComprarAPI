@@ -7,7 +7,7 @@ import com.example.VoComprarAPI.model.Produto;
 import com.example.VoComprarAPI.repository.MercadoRepository;
 import com.example.VoComprarAPI.repository.PrecoRepository;
 import com.example.VoComprarAPI.repository.ProdutoRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -32,15 +32,14 @@ public class PrecoService {
         if(request.getValor() == null || request.getValor().compareTo(BigDecimal.ZERO) <=0){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O valor do produto deve ser positivo e não pode ser nulo");
         }
-
-         if(request.getMercadoId() == null || request.getProdutoId() ==null){
-             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Obrigatorio informar o ID do produt oe do mercado para colocar o valor");
-         }
+        if(request.getMercadoId() == null || request.getProdutoId() ==null){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Obrigatorio informar o ID do produt oe do mercado para colocar o valor");
+        }
         Produto produto = produtoRepository.findById(request.getProdutoId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Produto não emcontreado"));
         Mercado mercado = mercadoRepository.findById(request.getMercadoId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Mercado não encontrado"));
 
 
-        Preco preco = precoRepository.findByProdutoIdAndMercadoId(produto.getId(), mercado.getId_mercado())
+        Preco preco = precoRepository.findByProdutoIdAndMercadoId(produto.getId(), mercado.getId())
                 .orElseGet(() -> new Preco(request.getValor(),produto, mercado));
 
         preco.setValor(request.getValor());
@@ -48,16 +47,16 @@ public class PrecoService {
     }
 
     public Preco buscarPorId (Integer id){
-        return precoRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Preço não encontrado"));
+        return precoRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Preço não encontrado"));
 
     }
 
-    public List<Preco> listaPrecosPeloIdProduto(Integer produtoId) {
+    public List<Preco> listaPorProduto(Integer produtoId) {
         return precoRepository.findByProdutoId(produtoId);
     }
 
     @Transactional
-    public void deleter (Integer id){
+    public void deletar(Integer id){
         buscarPorId(id);
         precoRepository.deleteById(id);
     }

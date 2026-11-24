@@ -20,7 +20,7 @@ public class Mercado {
     public Mercado() {
     }
 
-    public Integer getId_mercado() {
+    public Integer getId() {
         return id;
     }
 

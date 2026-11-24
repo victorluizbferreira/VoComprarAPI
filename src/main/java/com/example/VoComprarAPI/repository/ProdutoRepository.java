@@ -7,5 +7,9 @@ import java.util.List;
 
 public interface ProdutoRepository extends JpaRepository <Produto, Integer>{
     List <Produto> findByNomeContainingIgnoreCase(String nome);
-    List<Produto> findByCategoria (String categoria);
+    List<Produto> findByCategoriaIgnoreCase(String categoria);
+
+    //EVITA DE CRIAR O MESMO PRODUTO VARIAS VEZES
+    boolean existsByNomeIgnoreCaseAndMarcaIgnoreCaseAndCategoriaIgnoreCase(
+            String nome, String marca, String categoria);
 }

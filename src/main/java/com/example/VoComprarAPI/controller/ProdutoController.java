@@ -9,45 +9,46 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequestMapping("/produtos")
 public class ProdutoController {
-    private final ProdutoService produtoService;
+        private final ProdutoService produtoService;
 
     public ProdutoController(ProdutoService produtoService) {
         this.produtoService = produtoService;
     }
 
-    @PostMapping("/produtos/criar")
+    @PostMapping("/criar")
     @ResponseStatus (HttpStatus.CREATED)
     public Produto adicionarProduto(@RequestBody Produto produto){
-        return produtoService.adicionar(produto);
+        return produtoService.criar(produto);
     }
 
-    @GetMapping ("/produtos")
+    @GetMapping ("/listar")
     public List <Produto> todosProdutos(){
         return produtoService.listar();
     }
 
-    @GetMapping ("/produto/buscarNome")
+    @GetMapping ("/buscar")
     public List <Produto> buscarPorNome(@RequestParam String nome){
         return produtoService.buscarPorNome(nome);
     }
 
-    @GetMapping ("/produtos/{id}")
+    @GetMapping ("/{id}")
     public Produto buscarPeloId (@PathVariable Integer id){
         return produtoService.buscarPorId(id);
     }
 
-    @GetMapping ("/produtos/buscaCategoria")
+    @GetMapping ("/categoria")
     public  List <Produto> buscaPelaCategoria(@RequestParam String categoria){
         return produtoService.buscarPorCategoria(categoria);
     }
 
-    @PutMapping("/produto/atualizar/{id}")
+    @PutMapping("/{id}")
     public Produto atualizar (@PathVariable Integer id, @RequestBody Produto att){
         return  produtoService.atualizar(id, att);
     }
 
-    @DeleteMapping("/produto/{id}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletar (@PathVariable Integer id){
         produtoService.deletar(id);

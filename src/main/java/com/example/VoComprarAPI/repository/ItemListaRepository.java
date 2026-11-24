@@ -10,6 +10,11 @@ public interface ItemListaRepository extends JpaRepository <ItemLista ,Integer> 
     //TODOS OS ITENS DA LISTA
     List <ItemLista> findByListaId (Integer listaId);
 
+
     //TAL PRODUTO NA LISTA
-    Optional findByListaIdAndProdutoId(Integer listaId, Integer produtoId);
+    Optional <ItemLista> findByListaIdAndProdutoId(Integer listaId, Integer produtoId);
+
+//    List <ItemLista> findByNomeProdutoContainingIgnoreCase(String nomeProduto);
+
+    List<ItemLista> findByListaIdAndProdutoNomeContainingIgnoreCase(Integer listaId, String nome);
 }

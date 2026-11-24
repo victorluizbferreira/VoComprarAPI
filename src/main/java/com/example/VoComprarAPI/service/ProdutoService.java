@@ -2,7 +2,7 @@ package com.example.VoComprarAPI.service;
 
 import com.example.VoComprarAPI.model.Produto;
 import com.example.VoComprarAPI.repository.ProdutoRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -28,12 +28,12 @@ public class ProdutoService {
     }
 
     @Transactional
-    public Produto adicionar(Produto produto){
+    public Produto criar(Produto produto){
         validar(produto);
-//        if (produtoRepository.existsByNomeIgnoreCaseAndMarcaIgnoreCaseAndCategoriaIgnoreCase(
-//                produto.getNome().trim(), produto.getMarca().trim(), produto.getCategoria().trim())) {
-//            throw new ResponseStatusException(HttpStatus.CONFLICT, "Produto já cadastrado");
-//        }
+        if (produtoRepository.existsByNomeIgnoreCaseAndMarcaIgnoreCaseAndCategoriaIgnoreCase(
+                produto.getNome().trim(), produto.getMarca().trim(), produto.getCategoria().trim())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Produto já cadastrado");
+        }
 
         return produtoRepository.save(produto);
     }
@@ -43,27 +43,36 @@ public class ProdutoService {
     }
 
     public Produto buscarPorId(Integer id){
-        return produtoRepository.findById(id).orElseThrow(()-> new RuntimeException("Não foi possivel achar o produto"));
+        return produtoRepository.findById(id).orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado"));
     }
 
     public List <Produto> buscarPorNome(String nome){
+        if (nome == null || nome.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe um nome para a busca");
+        }
         return produtoRepository.findByNomeContainingIgnoreCase(nome.trim());
     }
 
+    //TA FUNCIONANDO LEGAL MAS NO CASO DA CATEGORIA TER ACENTO TEM Q COLOCAR O ACESSENTO, SE PA NO MYSQL DA PRA RESOLVER ISSO
     public List<Produto> buscarPorCategoria(String categoria){
-        return produtoRepository.findByCategoria(categoria.trim());
+        if (categoria == null || categoria.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe uma categoria para a busca");
+        }
+        return produtoRepository.findByCategoriaIgnoreCase(categoria.trim());
 
     }
 
+    @Transactional
     public Produto atualizar(Integer id, Produto att){
         validar(att);
         Produto existe = buscarPorId(id);
-        existe.setNome(att.getNome());
-        existe.setMarca(att.getMarca());
-        existe.setCategoria(att.getCategoria());
+        existe.setNome(att.getNome().trim());
+        existe.setMarca(att.getMarca().trim());
+        existe.setCategoria(att.getCategoria().trim());
         return produtoRepository.save(existe);
     }
 
+    @Transactional
     public void deletar(Integer id){
         buscarPorId(id);
         produtoRepository.deleteById(id);
