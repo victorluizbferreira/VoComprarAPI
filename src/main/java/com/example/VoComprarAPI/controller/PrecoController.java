@@ -26,13 +26,11 @@ public class PrecoController {
     }
 
 
-    //TESTAR DPS, DEU ERRO DE "No static resource mercados/produto/65."
     @GetMapping("/produto/{produtoId}")
     public List <Preco> listaPrecosDeProduto(@PathVariable Integer produtoId){
         return precoService.listaPorProduto(produtoId);
     }
 
-    //TESTAR DPS
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletar(@PathVariable Integer id){

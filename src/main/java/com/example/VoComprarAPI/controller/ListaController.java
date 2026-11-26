@@ -25,8 +25,8 @@ public class ListaController {
     }
 
     @GetMapping("/listar")
-    public List <Lista> todasListas(@RequestParam Integer id){
-        return listaService.listarPorUsuario(id);
+    public List <Lista> todasListas(@RequestParam Integer usuarioId){
+        return listaService.listarPorUsuario(usuarioId);
     }
 
     @GetMapping("/{id}")
@@ -36,7 +36,7 @@ public class ListaController {
 
 
     //OU ACERTEI NA CAGADA OU ERA PRA SER PUT
-    @PostMapping("/{id}")
+    @PutMapping("/{id}")
     public Lista atualizar (@PathVariable Integer id, @RequestBody ListaRequest att){
         return listaService.atualizar(id, att);
     }
