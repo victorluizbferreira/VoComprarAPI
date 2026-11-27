@@ -1,0 +1,5 @@
+{
+  "name": "VoComprarAPI",
+  "image": "mcr.microsoft.com/devcontainers/java:21",
+  "forwardPorts": [8080]
+}
