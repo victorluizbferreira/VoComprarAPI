@@ -36,7 +36,6 @@ public class ComparacaoService {
         this.precoRepository = precoRepository;
     }
 
-    // compara a lista em todos os mercados, do mais barato pro mais caro
     public List<MercadoComparacao> compararTodos(Integer listaId) {
         List<ItemLista> itensLista = buscarItens(listaId);
 
@@ -45,14 +44,12 @@ public class ComparacaoService {
             resultado.add(calcular(mercado, itensLista));
         }
 
-        // menos itens faltando primeiro, depois menor total
         resultado.sort(Comparator
                 .comparingInt(MercadoComparacao::getItensFaltando)
                 .thenComparing(MercadoComparacao::getTotal));
         return resultado;
     }
 
-    // compara a lista em um mercado só
     public MercadoComparacao compararUm(Integer listaId, Integer mercadoId) {
         List<ItemLista> itensLista = buscarItens(listaId);
         Mercado mercado = mercadoRepository.findById(mercadoId)
@@ -93,7 +90,7 @@ public class ComparacaoService {
                 ic.setDisponivel(true);
                 total = total.add(subtotal);
             } else {
-                ic.setDisponivel(false);   // preço e subtotal ficam null
+                ic.setDisponivel(false);
                 faltando++;
             }
             comparacao.getItens().add(ic);

@@ -42,9 +42,9 @@ public class DataSeeder implements CommandLineRunner {
         this.jdbc = jdbc;
     }
 
-    // nome, endereço, fator de preço do mercado
+    // nome, endereço e preço do mercado
     private static final String[][] MERCADOS = {
-            {"Tático", "Asa Sul, Brasília - DF", "0.92"},
+            {"Tatico", "Asa Sul, Brasília - DF", "0.92"},
             {"Dia a Dia", "Guará, Brasília - DF", "1.00"},
             {"Supermercados BH", "Cruzeiro, Brasília - DF", "1.08"},
             {"Atacadão", "Taguatinga, Brasília - DF", "0.90"},
@@ -66,7 +66,6 @@ public class DataSeeder implements CommandLineRunner {
             {"Detergente Líquido 500ml", "Ypê", "Limpeza", "2.60"},
             {"Sabão em Pó 1kg", "Omo", "Limpeza", "14.90"},
             {"Desinfetante 1L", "Pinho Sol", "Limpeza", "8.30"},
-            {"Arroz Canela 5kg", "Canela", "Grãos", "26.50"},
             {"Refrigerante Cola 2L", "Coca-Cola", "Bebidas", "10.50"},
             {"Suco de Uva 1L", "Del Valle", "Bebidas", "8.90"},
             {"Cerveja Lata 350ml", "Skol", "Bebidas", "3.90"},
@@ -86,7 +85,7 @@ public class DataSeeder implements CommandLineRunner {
             jdbc.execute("SET REFERENTIAL_INTEGRITY TRUE");
         }
 
-        if (mercadoRepository.count() > 0) return; // já populado
+        if (mercadoRepository.count() > 0) return;
 
         if (usuarioRepository.count() == 0) {
             Usuario u = new Usuario();
@@ -114,7 +113,7 @@ public class DataSeeder implements CommandLineRunner {
         for (int m = 0; m < mercados.size(); m++) {
             BigDecimal fator = new BigDecimal(MERCADOS[m][2]);
             for (int p = 0; p < produtos.size(); p++) {
-                if ((p + m * 2 + 3) % 7 == 0) continue; // sem preço = indisponível
+                if ((p + m * 2 + 3) % 7 == 0) continue;
                 BigDecimal base = new BigDecimal(PRODUTOS[p][3]);
                 BigDecimal variacao = new BigDecimal(((p * 7 + m * 3) % 5) * 0.10);
                 BigDecimal valor = base.multiply(fator).add(variacao).setScale(2, RoundingMode.HALF_UP);

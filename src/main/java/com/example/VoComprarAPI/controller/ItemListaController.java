@@ -31,7 +31,7 @@ public class ItemListaController {
 
     }
 
-    //TA MEIO FUDIDO ISSO VER DPS
+    //TA MEIO ZUADO ISSO VER DPS
 //    @GetMapping ("/buscar{listaId}")
 //    public List <ItemLista> buscarPorNome(@RequestParam String nomeProduto, @PathVariable Integer listaId){
 //        return itemListaService.buscarPorNome(nomeProduto);

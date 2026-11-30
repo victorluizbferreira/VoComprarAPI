@@ -12,9 +12,7 @@ public class Lista {
     private Integer id;
     @Column(name = "nome_lista")
     private String nome;
-    //DATA DE CRIACAO DA LISTA PREENCIDA AUTOMATICA E SEM A POSSIBILIDADE DE ALTERACA ODE DATA VIA UPDATE
-    // (TALVEZ TER ALGUM JEITO DE QUANDO FOR ALTERADA APARECER DATA DE ALTERACAO AO INVES DE DATA DE CRIACAO.
-    // TIPO"ULTIMA ALTERACAO FEITA EM **/**/****") TODO VER DPS O Q FICA MELHOR
+
     @CreationTimestamp
     @Column(name= "data_criacao", nullable =false, updatable = false)
     private LocalDateTime dataCriacao;

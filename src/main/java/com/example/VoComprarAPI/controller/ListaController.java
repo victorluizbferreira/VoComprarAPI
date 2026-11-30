@@ -35,7 +35,6 @@ public class ListaController {
     }
 
 
-    //OU ACERTEI NA CAGADA OU ERA PRA SER PUT
     @PutMapping("/{id}")
     public Lista atualizar (@PathVariable Integer id, @RequestBody ListaRequest att){
         return listaService.atualizar(id, att);
